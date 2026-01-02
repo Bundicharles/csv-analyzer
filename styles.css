@@ -1,0 +1,104 @@
+/* Default (Dark Mode) Variables */
+:root {
+  --primary-100: #1F3A5F;
+  --primary-200: #4d648d;
+  --primary-300: #acc2ef;
+  --text-100: #FFFFFF;
+  --text-200: #e0e0e0;
+  --bg-100: #0F1C2E;
+  --bg-200: #1f2b3e;
+  --bg-300: #374357;
+}
+
+/* Light Mode Overrides - Higher Specificity */
+html:not(.dark) {
+  --primary-100: #1F3A5F;     /* Keep primary the same or adjust if needed */
+  --primary-200: #4d648d;
+  --primary-300: #acc2ef;
+  --text-100: #1e293b;       /* Dark text for light bg */
+  --text-200: #475569;
+  --bg-100: #f8fafc;         /* Light background */
+  --bg-200: #ffffff;
+  --bg-300: #e2e8f0;
+}
+
+/* Apply variables to custom classes */
+.bg-primary-100 { background-color: var(--primary-100); }
+.bg-primary-200 { background-color: var(--primary-200); }
+.bg-primary-300 { background-color: var(--primary-300); }
+.text-primary-300 { color: var(--primary-300); }
+.bg-bg-100 { background-color: var(--bg-100); }
+.bg-bg-200 { background-color: var(--bg-200); }
+.bg-bg-300 { background-color: var(--bg-300); }
+.text-text-100 { color: var(--text-100); }
+.text-text-200 { color: var(--text-200); }
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Smooth transition for background changes */
+body, header, footer, main, div {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+/* Mobile Optimizations */
+@media (max-width: 640px) {
+  .header-bg {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .toggle-switch {
+    align-self: flex-end;
+  }
+
+  .upload-container {
+    padding: 2rem 1.5rem;
+    border-width: 3px;
+  }
+
+  .upload-icon {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .upload-button {
+    padding: 1rem 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .preview-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .analyze-button {
+    padding: 1rem 3rem;
+    font-size: 1.125rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .text-2xl.md\:text-3xl {
+    font-size: 1.75rem;
+  }
+}
+
+/* Extra touch-friendly */
+.upload-button,
+.analyze-button,
+.toggle-switch {
+  min-height: 48px; /* Recommended touch target size */
+}
